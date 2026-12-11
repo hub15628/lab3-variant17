@@ -30,7 +30,7 @@ double primitive(double x)
            + 5.0*x*x / 2.0 + 8.0*x;
 }
 
-//поиск корня методом половинного деления
+//поиск методом половинного деления
 double find_root(void)
 {
     double left = -2.0, right = -1.0;
@@ -47,7 +47,6 @@ double find_root(void)
     return (left + right) / 2.0;
 }
 
-//считывание строки с клавиатуры
 int read_line(const char *message, char *line, size_t size)
 {
     int ch;
@@ -68,14 +67,12 @@ int read_line(const char *message, char *line, size_t size)
     return 1;
 }
 
-//проверка на наличие пробелов
 int only_spaces(const char *text)
 {
     while (isspace((unsigned char)*text)) ++text;
     return *text == '\0';
 }
 
-//проверка вещественного числа
 double read_real(const char *message)
 {
     char line[256], *end;
@@ -95,7 +92,6 @@ double read_real(const char *message)
     }
 }
 
-//проверка целого числа
 long read_integer(const char *message, long low, long high)
 {
     char line[256], *end;
@@ -116,7 +112,6 @@ long read_integer(const char *message, long low, long high)
     }
 }
 
-//ввод пределов интегрирования
 void read_limits(double root, double *a, double *b)
 {
     double left, right;
@@ -143,8 +138,6 @@ void read_limits(double root, double *a, double *b)
         return;
     }
 }
-
-//ввод шага интегрирования
 double read_step(double a, double b)
 {
     double h, count;
@@ -169,7 +162,6 @@ double read_step(double a, double b)
     }
 }
 
-//метод правых прямоугольников
 double right_rectangles(double a, double b, double h)
 {
     double left, right, width, sum = 0.0;
@@ -188,13 +180,11 @@ double right_rectangles(double a, double b, double h)
     return sum;
 }
 
-//точное значение интеграла
 double exact_integral(double a, double b)
 {
     return primitive(b) - primitive(a);
 }
 
-//вычисление абсолютной и относительной погрешности
 void show_error(double approximate, double exact)
 {
     double mistake = fabs(exact - approximate);
@@ -208,7 +198,6 @@ void show_error(double approximate, double exact)
         printf("Относительная погрешность не определена.\n");
 }
 
-//проверка интерактивной консоли
 int interactive_console(void)
 {
     DWORD input_mode, output_mode;
@@ -217,7 +206,6 @@ int interactive_console(void)
            GetConsoleMode(GetStdHandle(STD_OUTPUT_HANDLE), &output_mode);
 }
 
-//считывание клавиш
 int read_menu_key(void)
 {
     int key = _getch();
@@ -234,7 +222,6 @@ int read_menu_key(void)
     return key;
 }
 
-//заголовок программы
 void show_title(void)
 {
     printf("Лабораторная работа №3\n");
@@ -249,7 +236,6 @@ void wait_for_enter(void)
     fflush(stdout);
     while (read_menu_key() != '\r') { }
 }
-//вывод меню
 void show_menu(double a, double b, double h,
                int limits_ready, int step_ready, int active)
 {
@@ -282,7 +268,6 @@ void show_menu(double a, double b, double h,
     fflush(stdout);
 }
 
-//выбор пункта меню
 int choose_menu(double a, double b, double h,
                 int limits_ready, int step_ready, int *active)
 {
@@ -317,7 +302,6 @@ int choose_menu(double a, double b, double h,
     }
 }
 
-//главная функция программы
 int main(void)
 {
     SetConsoleCP(CP_UTF8);
