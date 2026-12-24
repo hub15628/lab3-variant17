@@ -17,20 +17,17 @@
 #define KEY_DOWN 257
 #define KEY_NONE 258
 
-//исходная функция
 double initial(double x)
 {
     return x*x*x - x*x + 5*x + 8;
 }
 
-//первообразная
 double primitive(double x)
 {
     return x*x*x*x / 4.0 - x*x*x / 3.0
            + 5.0*x*x / 2.0 + 8.0*x;
 }
 
-//поиск методом половинного деления
 double find_root(void)
 {
     double left = -2.0, right = -1.0;
@@ -121,8 +118,7 @@ void read_limits(double root, double *a, double *b)
         right = read_real("Правый предел b = ");
 
         if (left < root) {
-            printf("Ошибка: левый предел должен быть не меньше корня %.12f.\n",
-                   root);
+            printf("Ошибка: левый предел a должен быть от %.12f до 10000000.\n",root);
             continue;
         }
 
